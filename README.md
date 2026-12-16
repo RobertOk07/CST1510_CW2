@@ -41,14 +41,14 @@ python -m pip install -r requirements.txt #this downloads the data
 python -m streamlit run Home.py #this runs my app 
 ```
 
-When you first open the files, run `Home.py` sets up the users table and loads `DATA/raw.csv` into SQLite if the records table is missing.
+When you first open the files, run `Home.py`.
 
 ### Configuration
 
-The chatbot is optional. To enable it locally, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and set the following value.
+The chatbot does not work locally. To make it work locally, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and set the following value.
 
 ```toml
-AI_API_KEY = "your-groq-key"- use your own API not my own, thanks.
+AI_API_KEY = "your API key comes here" - use your own API not my own, thanks.
 ```
 
 Keep the real key in the ignored secrets file( the gitignore). For the hosted app, set `AI_API_KEY` in Streamlit Community Cloud’s Secrets settings.
@@ -60,23 +60,6 @@ Keep the real key in the ignored secrets file( the gitignore). For the hosted ap
 3. Open **Earthquake Info** to explore the charts and totals.
 4. Open **Manage Earthquake Records** to add a row or edit or delete an existing row by its `row_id`. Enter timestamps in `YYYY-MM-DD HH:MM:SS` format. All formates are explaind.
 5. Open **AI Chatbot** to ask a question about the dataset if the API.
-
-## Project Structure
-
-| File or folder | What it does |
-|---|---|
-| `Home.py` | Starts the app, sets up SQLite on first launch, and displays the account forms. |
-| `pages/` | Contains Data Set, Earthquake Info, Manage Earthquake Records, and AI Chatbot. |
-| `app_model/db.py` and `app_model/schema.py` | Connect to SQLite and create the users table. |
-| `app_model/users.py` and `app_model/session.py` | Handle registration, sign-in, and login state. |
-| `app_model/records.py` | Loads, searches, and updates earthquake records. |
-| `app_model/earthquake_summary.py` | Counts earthquakes by day, including events of magnitude 5.0 or higher. |
-| `app_model/ai.py` | Builds the dataset summary and sends the chat request. |
-| `DATA/raw.csv` | The saved dataset used on first launch. |
-| `fetch_data.py` and `load_data.py` | Fetch and clean fresh data, then load the CSV into SQLite. |
-| `.streamlit/secrets.toml.example` | Shows how to configure the optional AI key. |
-| `requirements.txt` | Lists the libraries used by the app and tests. |
-| `tests/test_project.py` | Tests authentication, database operations, AI behaviour, and earthquake counts. |
 
 ## Security features
 
@@ -97,10 +80,6 @@ The suite has 13 tests. The magnitude test uses three events on one day and expe
 
 The [hosted app](https://cst1510cw2-kf2jhfswqdtbh7q7dczha6.streamlit.app) runs on Streamlit Community Cloud. It uses the `main` branch of `RobertOk07/CST1510_CW2` and starts from `Home.py`.
 
-| Submission link | URL |
-|---|---|
-| Demo video | |
-
 ## Author
 
 **Robert Okonski** · M01094555 · [GitHub](https://github.com/RobertOk07)
@@ -111,4 +90,4 @@ BSc Computer Science (Systems Engineering). Built for **CST1510 Coursework 2**.
 
 - Earthquake records from the [USGS Earthquake Catalog](https://earthquake.usgs.gov/fdsnws/event/1/).
 - Project follows the structure and deployment guidance from the CST1510 weekly labs and examples.
-- Codex helped with debugging, explaining code, planning tests, and organising this README. I made use of the README template send by Aisha.
+- Codex helped with debugging, explaining code and planning tests. I made use of the README template send by Aisha.
