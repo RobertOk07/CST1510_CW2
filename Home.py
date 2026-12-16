@@ -52,7 +52,7 @@ if st.session_state["logged_in"]:
 else:
     if "auth_form" not in st.session_state:
         st.session_state["auth_form"] = ""
-        st.title(":green[Earthquake Monitoring System]", text_alignment="center")
+    st.title(":green[Earthquake Monitoring System]", text_alignment="center")
 
     st.subheader("Access your dashboard", text_alignment="center")
     left, buttons, right = st.columns([2, 1, 2])
