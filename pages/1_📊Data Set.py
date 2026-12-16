@@ -7,7 +7,7 @@ from app_model.session import require_login
 st.set_page_config(page_title="Data", layout="wide")
 require_login()
 
-st.title("Data")
+st.title("📊Data Set for Earthquakes")
 conn = connect_database()
 
 try:

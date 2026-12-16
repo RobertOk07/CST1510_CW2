@@ -69,9 +69,16 @@ def delete_user(conn, username):
 
 def register_user(conn, username, password):
     """Add a new user. Returns (True or False, a message)."""
+    has_uppercase = False
     username = username.strip()
     if username == "":
         return False, "Username cannot be empty."
+    for character in password:
+        if character in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+            has_uppercase = True
+            break
+    if not has_uppercase:
+        return False, "Password must contain at least one uppercase letter."
     if len(password) < 8:
         return False, "Password must be at least 8 characters."
     try:
