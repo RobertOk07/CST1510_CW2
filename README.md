@@ -2,7 +2,7 @@
 
 I build a Streamlit app for exploring and managing USGS earthquake records.
 
-[Live app](https://cst1510cw2-kf2jhfswqdtbh7q7dczha6.streamlit.app) · [GitHub repository](https://github.com/RobertOk07/CST1510_CW2) · [Report a bug](https://github.com/RobertOk07/CST1510_CW2/issues)
+[Live app](https://cst1510cw2-kf2jhfswqdtbh7q7dczha6.streamlit.app) · [GitHub repository](https://github.com/RobertOk07/CST1510_CW2)
 
 ## About
 
