@@ -82,11 +82,9 @@ The [hosted app](https://cst1510cw2-kf2jhfswqdtbh7q7dczha6.streamlit.app) runs o
 
 ## Author
 
-**Robert Okonski** · M01094555 · [GitHub](https://github.com/RobertOk07)
+**Robert Okonski** · M01094555 · 
 
 BSc Computer Science (Systems Engineering). Built for **CST1510 Coursework 2**.
-
-## Acknowledgements
 
 - Earthquake records from the [USGS Earthquake Catalog](https://earthquake.usgs.gov/fdsnws/event/1/).
 - Project follows the structure and deployment guidance from the CST1510 weekly labs and examples.
