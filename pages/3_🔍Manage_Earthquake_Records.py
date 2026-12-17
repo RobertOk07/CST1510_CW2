@@ -39,12 +39,15 @@ with add_tab:
                 values[column] = st.number_input(column, value=0.0)
             else:
                 values[column] = st.text_input(column)
-        if st.form_submit_button("Add row"):
+        if st.form_submit_button("Add row"): ######
             if not valid_earthquake_time(values["time"]):
                 st.error("Enter the date and time as YYYY-MM-DD HH:MM:SS.")
+            elif values["tsunami"] not in [0, 1]:
+                st.error("Enter 0 for unflagged or 1 for flagged.")
             else:
                 add_record(conn, values)
-                st.success("Row added.")
+                st.success("Row added.") # i added a security check to make sure the add section only accepts 1 or 0.
+                # the alignment was off a bit but i foxed it
             
 with edit_tab:
     row_id = st.number_input("row_id (shown on the Data page)", min_value=1, step=1, key="edit_id")
@@ -67,6 +70,8 @@ with edit_tab:
     if st.button("Save change"):
         if column == "time" and not valid_earthquake_time(new_value):
             st.error("Enter the date and time as YYYY-MM-DD HH:MM:SS.")
+        elif column == "tsunami" and new_value not in [0, 1]:
+            st.error("Enter 0 for unflagged or 1 for flagged.") # i also added the security feature here.
         elif update_record(conn, int(row_id), column, new_value):
             st.success("Updated.")
         else:

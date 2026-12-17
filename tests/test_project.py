@@ -6,6 +6,7 @@ from app_model.db import connect_database
 from app_model.records import add_record, count_records, delete_record, get_all_records, search_records, update_record
 from app_model.schema import create_user_table
 from app_model.users import get_user, login_user, register_user
+from app_model.earthquake_summary import EarthquakeSummary # this test my earthquakes summery
 
 
 def make_db(tmp_path):
@@ -30,13 +31,13 @@ def test_register_then_login(tmp_path):
 
 def test_wrong_password_is_refused(tmp_path):
     conn = make_db(tmp_path)
-    assert register_user(conn, "anna", "Longenough1")[0] is True #here it always checkes if weach asset exsits first before giving the error,i added this function
+    assert register_user(conn, "anna", "Longenough1")[0] is True #here it always checks  which asset exists first before giving the error,i added this function
     assert login_user(conn, "anna", "not-the-password")[0] is False
 
 
 def test_duplicate_username_is_refused(tmp_path):
     conn = make_db(tmp_path)
-    assert register_user(conn, "anna", "Longenough1")[0] is True #here it always checkes if weach asset exsits first before giving the error,i added this function
+    assert register_user(conn, "anna", "Longenough1")[0] is True #here it always checks which asset exists first before giving the error,i added this function
     assert register_user(conn, "ANNA", "Longenough1")[0] is False
 
 
@@ -76,6 +77,19 @@ def test_password_without_uppercase_is_refused(tmp_path):
     ok, message = register_user(conn, "anna", "longenough1")
     assert ok is False
     assert "uppercase" in message
+    
+def test_earthquakes_atleast5():
+    data = pd.DataFrame({
+        "time": [
+            "2026-12-16 10:00:00",
+            "2026-12-16 11:00:00",
+            "2026-12-16 12:00:00", # the time is spaced out by only 1h
+            ],
+        "mag": [4.9, 5.0, 5.1], # i chose 3 random magnitude 2 in my limit and 1 out.
+    })
+    summary = EarthquakeSummary(data) # i am creating a summary object and gave it 3 example earthquakes.
+    counts = summary.count_earthquakes_by_day() # here i am asking that object to count earthquakes of magnitude 5.0 or higher for each day. It stores the result in counts.
+    assert counts["2026-12-16"] == 2 # i am expecting 2 outputs because magnitude 5.0 and 5.1 both qualify. If the method returns 1, pytest marks the test as failed.
 
 
 # ---- AI (no network: a fake client stands in) -----------------------------------
