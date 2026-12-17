@@ -6,7 +6,7 @@ I build a Streamlit app for exploring and managing  earthquake records.
 
 ## About
 
-This app brings earthquake records into one place so any user can search the data and see patterns in magnitude, depth, and time for earthquakes. The records come from the [USGS Earthquake Catalog API](https://earthquake.usgs.gov/fdsnws/event/1/)-this way provided by our course teacher, it's not my own source.
+This app takes earthquake records so any user can search the data and see the magnitude, depth, and time for earthquakes. The records come from the [USGS Earthquake Catalog API](https://earthquake.usgs.gov/fdsnws/event/1/)-this was provided by our course teacher, it's not my own source.
 
 ## Features
 
