@@ -1,6 +1,6 @@
 # Earthquake Monitoring System
 
-I build a Streamlit app for exploring and managing USGS earthquake records.
+I build a Streamlit app for exploring and managing  earthquake records.
 
 [Live app](https://cst1510cw2-kf2jhfswqdtbh7q7dczha6.streamlit.app) · [GitHub repository](https://github.com/RobertOk07/CST1510_CW2)
 
