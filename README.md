@@ -53,19 +53,18 @@ AI_API_KEY = "your API key comes here" - use your own API key not my own, thanks
 
 Keep the real key in the ignored secrets file( the gitignore). For the hosted app, set `AI_API_KEY` in Streamlit Community Cloud’s Secrets settings.
 
-## How to use
+## How to use the app
 
-1. Open **Home**, register, and log in.
-2. Open **Data Set** to find records.
-3. Open **Earthquake Info** to explore the charts and totals.
-4. Open **Manage Earthquake Records** to add a row or edit or delete an existing row by its `row_id`. Enter timestamps in `YYYY-MM-DD HH:MM:SS` format. All formates are explaind.
-5. Open **AI Chatbot** to ask a question about the dataset if the API.
+1. Open **Home**, register or log in if you have a account.
+2. Open **Data Set** to find all the records.
+3. Open **Earthquake Info** to explore all the charts and posters.
+4. Open **Manage Earthquake Records** here you can add, edit or remove rows from the records
+5. Open **AI Chatbot**  here you can ask any question about the dataset.
 
 ## Security features
 
-- The password needs at least 8 characters and one capital letter. The user also has to type it twice, and the form rejects it if the two entries are diffrent. Streamlit hides the password fields while the user types
--Pages are locked until the user has loged in
-- `.gitignore` excludes the local SQLite database and the file containing the real AI key.
+- The password needs at least 8 characters and one capital letter. The user also has to type it twice, and the form rejects it if the two entries are different from each other. Streamlit hides the password areas while the user types, this is to prevent password stealing.
+-Pages are locked until the user has logged in
 
 ## Run the Tests
 
@@ -74,18 +73,18 @@ From the project folder run in the terminal:
 ```bash
 python -m pytest -q tests
 ```
-The suite has 13 tests. The magnitude test uses three events on one day and expects a count of two, including the event at exactly 5.0.
+The code has 13 tests. The magnitude test uses three events on one day and expects a count of two, including the event at exactly 5.0.
 
 ## Deployment
 
 The [hosted app](https://cst1510cw2-kf2jhfswqdtbh7q7dczha6.streamlit.app) runs on Streamlit Community Cloud. It uses the `main` branch of `RobertOk07/CST1510_CW2` and starts from `Home.py`.
 
-## Author
+## Creator
 
-**Robert Okonski** · M01094555 · 
+Robert Okonski-M01094555 
 
-BSc Computer Science (Systems Engineering). Built for **CST1510 Coursework 2**.
+BSc Computer Science (Systems Engineering). Built for CST1510 Coursework 2.
 
-- Earthquake records from the [USGS Earthquake Catalog](https://earthquake.usgs.gov/fdsnws/event/1/).
+- Earthquake records are from the USGS Earthquake Catalog.
 - Project follows the structure and deployment guidance from the CST1510 weekly labs and examples.
-- Codex helped with debugging, explaining code and planning tests. I made use of the README template send by Aisha.
+- I made use of the README template send by Aisha.
