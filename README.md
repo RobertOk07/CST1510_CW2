@@ -48,7 +48,7 @@ When you first open the files, run `Home.py`.
 The chatbot does not work locally. To make it work locally, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and set the following value.
 
 ```toml
-AI_API_KEY = "your API key comes here" - use your own API not my own, thanks.
+AI_API_KEY = "your API key comes here" - use your own API key not my own, thanks.
 ```
 
 Keep the real key in the ignored secrets file( the gitignore). For the hosted app, set `AI_API_KEY` in Streamlit Community Cloud’s Secrets settings.
