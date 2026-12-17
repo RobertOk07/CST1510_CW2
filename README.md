@@ -77,7 +77,7 @@ The code has 13 tests. The magnitude test uses three events on one day and expec
 
 ## Deployment
 
-The [app](https://cst1510cw2-kf2jhfswqdtbh7q7dczha6.streamlit.app) runs on Streamlit Community Cloud.
+The app runs on Streamlit Community Cloud. The link to my app is at the top.
 
 ## Creator
 
