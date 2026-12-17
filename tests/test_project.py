@@ -26,25 +26,25 @@ def make_records(tmp_path):
 
 def test_register_then_login(tmp_path):
     conn = make_db(tmp_path)
-    assert register_user(conn, "anna", "Longenough1")[0] is True
-    assert login_user(conn, "anna", "Longenough1")[0] is True
+    assert register_user(conn, "anna", "Longenough1!")[0] is True
+    assert login_user(conn, "anna", "Longenough1!")[0] is True
 
 def test_wrong_password_is_refused(tmp_path):
     conn = make_db(tmp_path)
-    assert register_user(conn, "anna", "Longenough1")[0] is True #here it always checks  which asset exists first before giving the error,i added this function
+    assert register_user(conn, "anna", "Longenough1!")[0] is True #here it always checks  which asset exists first before giving the error,i added this function
     assert login_user(conn, "anna", "not-the-password")[0] is False
 
 
 def test_duplicate_username_is_refused(tmp_path):
     conn = make_db(tmp_path)
-    assert register_user(conn, "anna", "Longenough1")[0] is True #here it always checks which asset exists first before giving the error,i added this function
-    assert register_user(conn, "ANNA", "Longenough1")[0] is False
+    assert register_user(conn, "anna", "Longenough1!")[0] is True #here it always checks which asset exists first before giving the error,i added this function
+    assert register_user(conn, "ANNA", "Longenough1!")[0] is False
 
 
 def test_password_is_not_stored_as_plain_text(tmp_path):
     conn = make_db(tmp_path)
-    assert register_user(conn, "anna", "Longenough1")[0] is True 
-    assert "Longenough1" not in get_user(conn, "anna")[2]
+    assert register_user(conn, "anna", "Longenough1!")[0] is True 
+    assert "Longenough1!" not in get_user(conn, "anna")[2]
 
 
 # ---- data ----------------------------------------------------------------------
@@ -74,7 +74,7 @@ def test_unknown_column_is_blocked(tmp_path):
     
 def test_password_without_uppercase_is_refused(tmp_path):
     conn = make_db(tmp_path)
-    ok, message = register_user(conn, "anna", "longenough1")
+    ok, message = register_user(conn, "anna", "longenough1!")
     assert ok is False
     assert "uppercase" in message
     

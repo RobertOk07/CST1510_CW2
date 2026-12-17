@@ -83,7 +83,7 @@ else:
             with st.form("register_form"):
                 st.subheader("Create an account")
                 new_name = st.text_input("Choose a username")
-                new_password = st.text_input("Choose a password (8+ characters and at least one upper case)", type="password")
+                new_password = st.text_input("Choose a password (8+ characters,least one upper case and a special character)", type="password")
                 confirm = st.text_input("Confirm password", type="password")
                 st.selectbox("Select role", ["user"])
                 registered = st.form_submit_button("Register")

@@ -70,15 +70,19 @@ def delete_user(conn, username):
 def register_user(conn, username, password):
     """Add a new user. Returns (True or False, a message)."""
     has_uppercase = False
+    has_special = False
     username = username.strip()
     if username == "":
         return False, "Username cannot be empty."
     for character in password:
         if character in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
             has_uppercase = True
-            break
+        if character in "!@#$%^&*()-_+=":
+            has_special = True
     if not has_uppercase:
         return False, "Password must contain at least one uppercase letter."
+    if not has_special:
+        return False, "Password must contain a special character from !@#$%^&*()-_+="
     if len(password) < 8:
         return False, "Password must be at least 8 characters."
     if len(password.encode("utf-8")) > 20:

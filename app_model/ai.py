@@ -1,6 +1,8 @@
 
 from openai import OpenAI, OpenAIError
 
+from app_model.earthquake_summary import EarthquakeSummary
+
 # ---- Settings ------------------------------------------------------------------
 AI_PROVIDER = "groq"            
 AI_SETTINGS = {
@@ -15,11 +17,7 @@ SYSTEM_PROMPT = (
 
 
 def build_data_summary(df, sample_rows=5):
-    """Turn a DataFrame into a short piece of text the AI can read.
-
-    We send a SUMMARY, not the whole table: it is cheaper and faster,
-    and it keeps the rest of your data private.
-    """
+    
     lines = [f"The dataset has {len(df)} rows and these columns: {', '.join(df.columns)}."]
 
     numbers = df.select_dtypes("number").drop(columns=["row_id"], errors="ignore")
@@ -34,7 +32,38 @@ def build_data_summary(df, sample_rows=5):
 
     lines.append(f"First {sample_rows} rows:")
     lines.append(df.head(sample_rows).to_string(index=False))
+    if "mag" in df.columns:
+        top_10 = df.sort_values("mag", ascending=False).head(10)
+        lines.append("Top 10 earthquakes by highest magnitude:")
+        lines.append(top_10.to_string(index=False))
+
+        strong = df[df["mag"] >= 5]
+        lines.append(f"Earthquakes with magnitude 5 or higher: {len(strong)}")
+
+    if "depth_km" in df.columns:
+        deepest = df.sort_values("depth_km", ascending=False).head(10)
+        lines.append("Top 10 deepest earthquakes:")
+        lines.append(deepest.to_string(index=False))
+
+        deep = df[df["depth_km"] >= 50]
+        lines.append(f"Earthquakes at least 50 km deep: {len(deep)}")
+
+    if "significance" in df.columns:
+        significant = df.sort_values("significance", ascending=False).head(10)
+        lines.append("Top 10 earthquakes by significance:")
+        lines.append(significant.to_string(index=False))
+
+    if "tsunami" in df.columns:
+        flagged = df[df["tsunami"] == 1]
+        lines.append(f"Earthquakes with a tsunami flag: {len(flagged)}")
+
+    if "time" in df.columns:
+        daily_counts = EarthquakeSummary(df).count_by_day()
+        lines.append("Number of earthquakes per day:")
+        lines.append(daily_counts.to_string())
+
     return "\n".join(lines)
+    
 
 
 def make_client(api_key):
