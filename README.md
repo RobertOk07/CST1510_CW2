@@ -77,7 +77,7 @@ The code has 13 tests. The magnitude test uses three events on one day and expec
 
 ## Deployment
 
-The [hosted app](https://cst1510cw2-kf2jhfswqdtbh7q7dczha6.streamlit.app) runs on Streamlit Community Cloud. It uses the `main` branch of `RobertOk07/CST1510_CW2` and starts from `Home.py`.
+The [app](https://cst1510cw2-kf2jhfswqdtbh7q7dczha6.streamlit.app) runs on Streamlit Community Cloud.
 
 ## Creator
 
