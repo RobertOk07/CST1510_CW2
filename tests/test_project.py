@@ -78,6 +78,27 @@ def test_password_without_uppercase_is_refused(tmp_path):
     assert ok is False
     assert "uppercase" in message
     
+def test_password_without_special_character_is_refused(tmp_path):
+    conn = make_db(tmp_path)
+    ok, message = register_user(conn, "anna", "Longenough1")
+    assert ok is False
+    assert "special character" in message
+
+
+def test_password_with_exactly_eight_characters_is_accepted(tmp_path):
+    conn = make_db(tmp_path)
+    ok, _ = register_user(conn, "anna", "Abcd1!xy")
+    assert ok is True
+
+
+def test_password_with_twenty_one_bytes_is_refused(tmp_path):
+    conn = make_db(tmp_path)
+    password = "Abcd1!" + "x" * 15
+    ok, message = register_user(conn, "anna", password)
+    assert ok is False
+    assert "at most 20" in message
+
+
 def test_earthquakes_atleast5():
     data = pd.DataFrame({
         "time": [
